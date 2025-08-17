@@ -27,3 +27,23 @@ docker compose up --build -d
 
 # Access the app at:
 http://localhost:5000
+
+## Troubleshooting steps
+
+# Check logs for specific errors:
+docker compose logs
+
+# 1. Verify MySQL is running:
+docker compose exec db mysqladmin ping
+
+# 2. Check database logs:
+docker compose logs db
+
+# 3. Reinitialize the database (warning: deletes data):
+docker compose down -v
+docker compose up -d
+
+# 4. Manually inspect the database:
+docker compose exec db mysql -u root -p$MYSQL_ROOT_PASSWORD notes
+> SHOW TABLES;  # Should show `notes` table
+
